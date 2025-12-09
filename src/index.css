@@ -1,0 +1,979 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+
+    --primary: 217 89% 61%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 13%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 13%;
+
+    --destructive: 4 90% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 217 89% 61%;
+
+    --radius: 0.5rem;
+
+    /* Google Colors */
+    --google-blue: 217 89% 61%;
+    --google-red: 4 90% 58%;
+    --google-yellow: 43 96% 56%;
+    --google-green: 142 69% 45%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 217 89% 61%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 4 90% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 217 89% 61%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+
+ html {
+    @apply scroll-smooth;
+  }
+  
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-outfit antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer utilities {
+  .text-google-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-google-blue via-google-red via-google-yellow to-google-green;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GEMINI-LIKE GOOGLE BUTTON */
+.gemini-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2.25rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  background: radial-gradient(circle at 0% 0%,
+      hsl(var(--google-blue)),
+      hsl(var(--google-red)),
+      hsl(var(--google-yellow)),
+      hsl(var(--google-green)));
+  background-size: 200% 200%;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-position 0.6s ease;
+}
+
+.gemini-btn::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: hsl(var(--background));
+  opacity: 1;
+}
+
+
+.gemini-btn span {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.gemini-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  background-position: 100% 0;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+}
+
+.gemini-btn:hover::before {
+  opacity: 0.85;
+}
+
+.gemini-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+/* ===========================
+   Get In Touch – Outline Gemini
+   =========================== */
+.outline-gemini-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2.25rem;
+  border-radius: 9999px;
+  border: 2.5px solid hsl(var(--border));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-weight: 500;
+  overflow: hidden;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.outline-gemini-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    hsl(var(--google-blue)),
+    hsl(var(--google-red)),
+    hsl(var(--google-yellow)),
+    hsl(var(--google-green))
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.outline-gemini-btn:hover {
+  transform: translateY(-2px);
+  color: hsl(var(--background));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.outline-gemini-btn:hover::before {
+  opacity: 1;
+}
+/* From Uiverse.io by marcelodolza */ 
+.send-button {
+  --primary: #ff5569;
+  --neutral-1: #f7f8f7;
+  --neutral-2: #e7e7e7;
+  --radius: 14px;
+
+  cursor: pointer;
+  border-radius: var(--radius);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  border: none;
+  box-shadow: 0 0.5px 0.5px 1px rgba(255, 255, 255, 0.2),
+    0 10px 20px rgba(0, 0, 0, 0.2), 0 4px 5px 0px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+  min-width: 160px;
+  padding: 12px 18px;
+  height: 52px;
+  font-family: "Galano Grotesque", Poppins, Montserrat, sans-serif;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+}
+.send-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 15px 30px rgba(0, 0, 0, 0.3), 0 10px 3px -3px rgba(0, 0, 0, 0.04);
+}
+.send-button:active {
+  transform: scale(1);
+  box-shadow: 0 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 10px 3px -3px rgba(0, 0, 0, 0.2);
+}
+.send-button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  border: 2.5px solid transparent;
+  background: linear-gradient(var(--neutral-1), var(--neutral-2)) padding-box,
+    linear-gradient(to bottom, rgba(182, 13, 13, 0.1), rgba(0, 0, 0, 0.45))
+      border-box;
+  z-index: 0;
+  transition: all 0.4s ease;
+}
+.send-button:hover::after {
+  transform: scale(1.05, 1.1);
+  box-shadow: inset 0 -1px 3px 0 rgba(255, 255, 255, 1);
+}
+.send-button::before {
+  content: "";
+  inset: 7px 6px 6px 6px;
+  position: absolute;
+  background: linear-gradient(to top, var(--neutral-1), var(--neutral-2));
+  border-radius: 30px;
+  filter: blur(0.5px);
+  z-index: 2;
+}
+.state p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.state .icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  transform: scale(1.25);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.state .icon svg {
+  overflow: visible;
+}
+
+/* Outline */
+.outline {
+  position: absolute;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  inset: -2px -3.5px;
+}
+.outline::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(
+    from 180deg,
+    transparent 60%,
+    white 80%,
+    transparent 100%
+  );
+  animation: spin 2s linear infinite;
+  animation-play-state: paused;
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.send-button:hover .outline {
+  opacity: 1;
+}
+.send-button:hover .outline::before {
+  animation-play-state: running;
+}
+
+/* Letters */
+.state p span {
+  display: block;
+  opacity: 0;
+  animation: slideDown 0.8s ease forwards calc(var(--i) * 0.03s);
+}
+.send-button:hover p span {
+  opacity: 1;
+  animation: wave 0.5s ease forwards calc(var(--i) * 0.02s);
+}
+.send-button:focus p span {
+  opacity: 1;
+  animation: disapear 0.6s ease forwards calc(var(--i) * 0.03s);
+}
+@keyframes wave {
+  30% {
+    opacity: 1;
+    transform: translateY(4px) translateX(0) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px) translateX(0) rotate(0);
+    color: var(--primary);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0);
+  }
+}
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) translateX(5px) rotate(-90deg);
+    color: var(--primary);
+    filter: blur(5px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(4px) translateX(0) rotate(0);
+    filter: blur(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px) translateX(0) rotate(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0);
+  }
+}
+@keyframes disapear {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(5px) translateY(20px);
+    color: var(--primary);
+    filter: blur(5px);
+  }
+}
+
+/* Plane */
+.state--default .icon svg {
+  animation: land 0.6s ease forwards;
+}
+.send-button:hover .state--default .icon {
+  transform: rotate(45deg) scale(1.25);
+}
+.send-button:focus .state--default svg {
+  animation: takeOff 0.8s linear forwards;
+}
+.send-button:focus .state--default .icon {
+  transform: rotate(0) scale(1.25);
+}
+@keyframes takeOff {
+  0% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(70px) rotate(45deg) scale(2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(160px) rotate(45deg) scale(0);
+  }
+}
+@keyframes land {
+  0% {
+    transform: translateX(-60px) translateY(30px) rotate(-50deg) scale(2);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Contrail */
+.state--default .icon:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  width: 0;
+  left: -5px;
+  background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5));
+}
+.send-button:focus .state--default .icon:before {
+  animation: contrail 0.8s linear forwards;
+}
+@keyframes contrail {
+  0% {
+    width: 0;
+    opacity: 1;
+  }
+  8% {
+    width: 15px;
+  }
+  60% {
+    opacity: 0.7;
+    width: 80px;
+  }
+  100% {
+    opacity: 0;
+    width: 160px;
+  }
+}
+
+/* States */
+.state {
+  padding-left: 29px;
+  z-index: 2;
+  display: flex;
+  position: relative;
+}
+.state--default span:nth-child(4) {
+  margin-right: 5px;
+}
+.state--sent {
+  display: none;
+}
+.state--sent svg {
+  transform: scale(1.25);
+  margin-right: 8px;
+}
+.send-button:focus .state--default {
+  position: absolute;
+}
+.send-button:focus .state--sent {
+  display: flex;
+}
+.send-button:focus .state--sent span {
+  opacity: 0;
+  animation: slideDown 0.8s ease forwards calc(var(--i) * 0.2s);
+}
+.send-button:focus .state--sent .icon svg {
+  opacity: 0;
+  animation: appear 1.2s ease forwards 0.8s;
+}
+@keyframes appear {
+  0% {
+    opacity: 0;
+    transform: scale(4) rotate(-40deg);
+    color: var(--primary);
+    filter: blur(4px);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(0.6);
+    filter: blur(1px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ✅✅✅ PASTE BELOW THIS LINE ✅✅✅ */
+
+.gemini-resume-btn {
+  position: relative;
+  padding: 14px 51px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+  background: #0f172a;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.5);
+}
+
+.gemini-resume-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+.gemini-resume-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    #4285F4,
+    #EA4335,
+    #FBBC05,
+    #34A853,
+    #4285F4
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: gemini-spin 1.6s linear infinite;
+}
+
+.gemini-resume-btn::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: #0f172a;
+  z-index: 1;
+}
+
+.gemini-resume-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 35px rgba(66, 133, 244, 0.45);
+}
+
+.gemini-resume-btn:hover::before {
+  opacity: 1;
+}
+
+@keyframes gemini-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Inner layout for Resume button */
+.gemini-resume-btn .gemini-resume-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Download SVG icon */
+.gemini-resume-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  transform-origin: center;
+  filter: drop-shadow(0 0 4px rgba(248, 250, 252, 0.9));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* Resume text */
+.gemini-resume-text {
+  letter-spacing: 0.03em;
+}
+
+/* Animate icon ONLY on hover of the button */
+.gemini-resume-btn:hover .gemini-resume-icon {
+  animation: gemini-download-bounce 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(248, 250, 252, 0.95));
+}
+
+/* Little bounce / pop for the download icon */
+@keyframes gemini-download-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-3px) scale(1.1);
+  }
+  50% {
+    transform: translateY(1px) scale(1.05);
+  }
+  75% {
+    transform: translateY(-2px) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+/* ===========================
+   Google-themed Project Card
+   =========================== */
+
+.project-card {
+  --pc-bg:rgba(5, 8, 22, 0.03);
+  --pc-white: #ffffff;
+  --pc-paragraph: #d1d5db;
+  --pc-line: #1f2933;
+  --pc-blue: #4285f4;
+  --pc-red: #ea4335;
+  --pc-yellow: #fbbc05;
+  --pc-green: #34a853;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 22rem;
+
+background-color:  var(--pc-bg);
+backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.65);
+  overflow: hidden;
+}
+
+/* ✅ Gemini animated border light */
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: -90px;
+  border-radius: unset;
+
+  background: conic-gradient(
+    from 0deg,
+    #4285F4,
+    #EA4335,
+    #FBBC05,
+    #34A853,
+    #4285F4
+  );
+
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 0.3s ease;
+  animation: gemini-border-spin 3s linear infinite;
+}
+
+/* ✅ Inner mask so glow stays ONLY on border */
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: rgba(5, 8, 22, 0.03);  /* your glass background */
+  border-radius: initial;
+  z-index: 100;
+}
+
+/* ✅ Show border light ONLY on hover */
+.project-card:hover::before {
+  opacity: 0.25;
+}
+
+@keyframes gemini-border-spin {
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+/* ✅ Make sure content stays above glow */
+.project-card-inner {
+  position: relative;
+  z-index: 4;
+}
+
+
+/* ✅ Gemini bottom light — ONLY under the card */
+.project-card::after {
+  content: "";
+  position: absolute;
+
+  left: 10%;
+  right: 5%;
+  bottom: -20px;          
+  height: 12px;
+
+  z-index: -1;       
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(66, 133, 244, 0.9),
+    rgba(234, 67, 53, 0.8),
+    rgba(251, 188, 5, 0.8),
+    rgba(52, 168, 83, 0.85),
+    transparent 80%
+  );
+
+  filter: blur(18px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* ✅ SHOW light ONLY on hover */
+.project-card:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+  animation: gemini-bottom-glow 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes gemini-bottom-glow {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+
+
+/* ✅ SHOW glow ONLY on hover */
+.project-card:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+  animation: gemini-bottom-glow 4s ease-in-out infinite alternate;
+}
+
+/* Subtle shimmer movement */
+@keyframes gemini-bottom-glow {
+  from {
+    transform: translateX(-8%);
+  }
+  to {
+    transform: translateX(8%);
+  }
+}
+
+
+/* Animated border ring */
+.project-card__border {
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  inset: -1px;
+  border-radius: inherit;
+  background-image: linear-gradient(
+    180deg,
+  );
+}
+
+.project-card__border::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    transparent 100%
+  );
+  transform-origin: center;
+  animation: project-border-spin 7s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes project-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Content sits above */
+.project-card-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Title + description */
+.project-card_title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+
+  text-shadow:
+    0 0 3px rgba(0, 0, 0, 0.25),
+    0 0 8px rgba(0, 0, 0, 0.2),
+    0 0 16px rgba(0, 0, 0, 0.2);
+}
+
+.project-card_paragraph {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* Divider line */
+.project-card_line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--pc-line);
+  border: none;
+  margin: 0.4rem 0 0.6rem;
+}
+
+/* Tech list (as bullets with check icon) */
+.project-card_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.project-card_list_item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-card_check {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--pc-green);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(52, 168, 83, 0.7);
+}
+
+.project-card_check_svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: var(--pc-bg);
+}
+
+.project-card_list_text {
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  background: linear-gradient(
+    90deg,
+    #4285f4,
+    #ea4335,
+    #fbbc05,
+    #34a853
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* Footer button */
+.project-card_btn {
+  cursor: pointer;
+  padding: 0.5rem 0.9rem;
+  width: 100%;
+
+  background-image: linear-gradient(
+    90deg,
+    #000
+  );
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pc-white);
+  border: 0;
+  border-radius: 9999px;
+  box-shadow: 0 10px 24px rgba(52, 168, 83, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(52, 168, 83, 0.7);
+}
+
+.project-card_btn:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(52, 168, 83, 0.6);
+}
